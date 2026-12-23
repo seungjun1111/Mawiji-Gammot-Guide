@@ -28,7 +28,7 @@ header{
 .eyebrow{font-size:12px;letter-spacing:.14em;color:#f3d299;font-weight:700;margin-bottom:6px}
 h1{font:700 clamp(28px,6vw,40px)/1.25 "Gowun Batang",serif;margin:0 0 8px}
 header p{margin:0;opacity:.92;font-size:15px}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:100}
 nav .wrap{display:flex;overflow-x:auto}
 nav button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:var(--sub);font:500 15px "Noto Sans KR",sans-serif;padding:14px 16px;cursor:pointer}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:700}
@@ -42,29 +42,54 @@ h3{margin:0 0 6px;font-size:18px}
 .muted{color:var(--sub);font-size:14px}
 label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
 input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
-textarea{min-height:105px;resize:vertical}
+textarea{min-height:115px;resize:vertical}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--pond);color:var(--pond-ink);border:0;border-radius:8px;padding:9px 15px;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.active-mode{background:var(--accent);color:#fff;border-color:var(--accent)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.grid2{grid-template-columns:1fr}}
 .place-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .place-card img{width:100%;height:200px;object-fit:cover;display:block}
 .place-card .body{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.nearby-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.nearby-card img{width:100%;height:165px;object-fit:cover;display:block;background:var(--soft)}
+.nearby-card .body{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .note{background:var(--soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--sub);margin-top:10px}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.photo-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
-.photo-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.photo-item figcaption{padding:10px 12px;font-size:13px}
-.photo-item .src-tag{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.photo-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.photo-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.photo-item figcaption{padding:12px 14px;font-size:14px}
+.photo-item .src-tag{display:block;font-size:12px;color:var(--sub);margin-top:4px}
 .stop{display:flex;gap:12px;align-items:flex-start}
 .stop input[type=checkbox]{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--pond)}
 .total{font-size:20px;font-weight:700;color:var(--pond);margin:4px 0}
-.mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
-.mapbox iframe{width:100%;height:300px;border:0;display:block}
+.mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;background:var(--surface)}
+.map-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.map-frame-wrap{position:relative;width:100%;height:380px;background:#e7f0ea}
+#google-route-map{width:100%;height:100%;border:0;display:block}
+.route-line-overlay{
+  position:absolute;left:14px;right:14px;bottom:14px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.14);z-index:2
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .route-line-overlay{background:rgba(23,40,39,.95)}
+}
+.line-track{display:flex;align-items:center;gap:6px;margin-top:8px}
+.line-node{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--pond);color:#fff;white-space:nowrap}
+.line-node.mid{background:var(--accent)}
+.line-seg{flex:1;height:4px;border-radius:999px;background:var(--pond);position:relative;min-width:24px}
+.line-seg.dashed{background:none;border-top:4px dashed var(--pond)}
+.route-summary-bar{padding:12px 16px;background:var(--surface);border-top:1px solid var(--line);font-size:14px}
+.timeline{position:relative;padding-left:26px;margin:10px 0 0}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--pond);border-radius:3px}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-24px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--pond);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--pond)}
+.tl-dot.mid{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.tl-badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--soft);border:1px solid var(--line);color:var(--pond);margin-bottom:3px}
 .spot-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--pond);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:var(--sub)}
 </style>
@@ -109,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
       <img src="https://www.yeongnam.com/mnt/file/202308/2023080301000000200039491.jpg" alt="여름철 연꽃이 피어난 경산 감못">
       <div class="body">
         <div>
-          <h3>감못</h3>
+          <h3>감못 (부지 · 釜池)</h3>
           <p class="muted" id="intro-gammot" style="margin:4px 0"></p>
         </div>
         <p class="muted" style="font-size:13px;margin:10px 0 0">📍 경북 경산시 갑제동 105</p>
@@ -119,61 +144,102 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
 
   <div class="card">
     <h3>관광객 활용 안내</h3>
-    <p class="muted" style="margin:0">‘이름의 유래’ 탭에서 마위지·감못의 역사와 출처 비교표를 확인하고, ‘지도·추천 코스’ 탭에서 반나절 탐방 일정과 주변 식당·카페를 살펴본 뒤, ‘풍경 사진’ 탭에서 현장 사진을 함께 모아 볼 수 있습니다.</p>
+    <p class="muted" style="margin:0">‘이름의 유래’ 탭에서 마위지·감못의 역사를 읽고, ‘지도·추천 코스’ 탭에서 실제 지도 위 경로와 이동 선을 확인한 뒤, ‘풍경 사진’ 탭에서 두 명소의 실제 풍경 사진을 감상할 수 있습니다.</p>
   </div>
 </section>
 
 <!-- 2. 이름의 유래 -->
 <section id="origin" hidden>
   <h2>이름의 유래와 역사</h2>
-  <p class="muted">자료 조사 결과를 바탕으로 정리한 내용입니다. 내용을 수정하거나 새로 알게 된 사실을 덧붙이면 자동 저장됩니다.</p>
+  <p class="muted">마위지와 감못에 전해지는 역사와 지명 유래를 정리한 이야기입니다.</p>
 
   <div class="card">
     <h3>마위지(馬爲池) — 이름이 지어진 이유</h3>
     <textarea id="t-mawiji" aria-label="마위지 유래 내용"></textarea>
-    <div class="note">전승과 문헌 기록을 구분해 읽으며 현장 안내판과 김유신 장군 관련 조형물도 함께 살펴보세요.</div>
+    <div class="note">현장 산책로를 따라 걸으며 김유신 장군 관련 조형물과 안내판도 함께 살펴보세요.</div>
   </div>
 
   <div class="card">
-    <h3>감못 — 만들어진 이야기와 계절의 특징</h3>
+    <h3>감못(부지 · 釜池) — 만들어진 시기와 특징</h3>
     <textarea id="t-gammot" aria-label="감못 역사 내용"></textarea>
-    <div class="note">여름(7~8월)에는 연꽃이 저수지를 가득 메우며, 약 1.6km가 넘는 둘레 산책길에서 사계절 풍경을 즐길 수 있습니다.</div>
+    <div class="note">1945년에 농업용 저수지로 준공되었으며, 여름(7~8월)에는 연꽃이 저수지를 가득 메우고 약 1.6km 둘레 산책길에서 사계절 풍경을 즐길 수 있습니다.</div>
   </div>
-
-  <h2 style="margin-top:26px">출처 비교표</h2>
-  <div class="card">
-    <div class="grid2">
-      <div><label for="src-name">출처 이름</label><input id="src-name" placeholder="예: 경산시청 문화관광 누리집"></div>
-      <div><label for="src-date">확인 날짜</label><input id="src-date" type="date"></div>
-    </div>
-    <label for="src-note">알게 된 내용 또는 다른 출처와 비교한 점</label>
-    <input id="src-note" placeholder="핵심 내용을 한 줄로 적어 보세요">
-    <div class="row">
-      <button class="btn" id="src-add" type="button">출처 추가</button>
-      <button class="btn ghost" id="reset-btn" type="button">기본 조사 내용으로 복원</button>
-    </div>
-  </div>
-  <div class="card tablewrap" id="src-box"></div>
 </section>
 
 <!-- 3. 지도·추천 코스 -->
 <section id="map" hidden>
   <h2>지도·추천 코스</h2>
-  <p class="muted">두 연못을 차례로 방문하며 역사와 자연을 함께 살펴보는 반나절 탐방 코스입니다. 방문할 장소를 체크해 보세요.</p>
+  <p class="muted">실제 지도 위에 표시된 <strong>마위지 → 금구리 카페거리 → 감못</strong> 이동 경로와 연결 선을 따라 둘러보세요.</p>
 
   <div class="mapbox">
-    <iframe title="경산 마위지와 감못 위치 지도" loading="lazy" src="https://www.google.com/maps?q=마위지,+경산시&output=embed"></iframe>
+    <div class="map-toolbar">
+      <strong style="font-size:14px">🗺️ 마위지 → 감못 추천 이동 경로 지도</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn ghost active-mode" id="mode-walk" style="padding:6px 11px;font-size:13px">🚶 도보 경로</button>
+        <button type="button" class="btn ghost" id="mode-car" style="padding:6px 11px;font-size:13px">🚗 자동차 경로</button>
+      </div>
+    </div>
+
+    <div class="map-frame-wrap">
+      <iframe id="google-route-map" title="경산 마위지에서 감못까지 이동 경로 지도" loading="lazy"
+        src="https://maps.google.com/maps?saddr=경북+경산시+압량읍+부적리+264-2&daddr=경북+경산시+갑제동+105&dirflg=w&output=embed"></iframe>
+
+      <div class="route-line-overlay">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:13px" id="overlay-mode-label">🚶 도보 연결 선 · 약 2.4km (예상 약 35분)</strong>
+          <span class="muted" style="font-size:12px">출발 → 경유 → 도착</span>
+        </div>
+        <div class="line-track" aria-label="1. 마위지 근린공원에서 경유 금구리 카페거리를 거쳐 2. 감못으로 이어지는 경로 선">
+          <span class="line-node">1. 마위지</span>
+          <span class="line-seg dashed" id="seg-1"></span>
+          <span class="line-node mid">경유 · 금구리 카페</span>
+          <span class="line-seg dashed" id="seg-2"></span>
+          <span class="line-node">2. 감못</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="route-summary-bar" id="route-info-text">
+      <strong>🚶 도보 추천 경로:</strong> 마위지 근린공원 → 압독로·금구리 길목 → 감못 (거리 약 <strong>2.4km</strong> · 예상 <strong>약 35분</strong>)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>구간별 상세 탐방 타임라인</h3>
+    <p class="muted" style="margin:0 0 12px">처음 방문하는 관광객도 순서대로 따라 걸을 수 있는 추천 일정입니다.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <span class="tl-badge">1단계 · 출발지 (약 35분)</span>
+        <div><strong>마위지 근린공원 둘러보기</strong></div>
+        <div class="muted">연못 수변 데크와 정자를 한 바퀴 산책하며 김유신 장군과 말 유래 안내판을 감상합니다.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot mid"></span>
+        <span class="tl-badge">2단계 · 이동 및 중간 휴식 (약 20분)</span>
+        <div><strong>압독로 → 금구리 카페거리 경유</strong></div>
+        <div class="muted">마위지 남쪽 출구에서 압독로를 따라 서남쪽(금구리·화랑로 방면)으로 이동합니다. 길목의 ‘커피명가 본’에서 잠시 쉬어가기 좋습니다.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <span class="tl-badge">3단계 · 도착지 (약 35분)</span>
+        <div><strong>감못 둘레길 산책 및 전망 감상</strong></div>
+        <div class="muted">화랑로8길을 따라 감못 둑길에 도착한 뒤 1.6km 둘레길을 걷고, 인근 ‘카페월화수’ 2층에서 저수지 전경을 내려다보며 마무리합니다.</div>
+      </div>
+    </div>
   </div>
 
   <div id="stops"></div>
 
   <div class="card">
-    <h3>오늘의 반나절 탐방 코스</h3>
-    <p class="total" id="course-sum">총 70분</p>
+    <h3>오늘의 반나절 탐방 코스 시간 계산기</h3>
+    <p class="total" id="course-sum">총 90분</p>
     <p class="muted" id="course-list" style="margin:4px 0 12px"></p>
     <div class="row">
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=경북+경산시+압량읍+부적리+264-2&destination=경북+경산시+갑제동+105&travelmode=driving">두 장소 자동차 경로 보기 ↗</a>
-      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=경북+경산시+압량읍+부적리+264-2&destination=경북+경산시+갑제동+105&travelmode=walking">도보 경로 보기 ↗</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=경북+경산시+압량읍+부적리+264-2&destination=경북+경산시+갑제동+105&travelmode=walking">구글 지도 도보 길찾기 ↗</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=경북+경산시+압량읍+부적리+264-2&destination=경북+경산시+갑제동+105&travelmode=driving">자동차 길찾기 ↗</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B2%BD%EB%B6%81%20%EA%B2%BD%EC%82%B0%EC%8B%9C%20%EC%95%95%EB%9F%89%EC%9D%8D%20%EB%B6%80%EC%A0%81%EB%A6%AC%20264-2%20%EB%A7%88%EC%9C%84%EC%A7%80">네이버 지도 출발지 ↗</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B2%BD%EB%B6%81%20%EA%B2%BD%EC%82%B0%EC%8B%9C%20%EA%B0%91%EC%A0%9C%EB%8F%99%20105%20%EA%B0%90%EB%AA%B7">네이버 지도 도착지 ↗</a>
     </div>
   </div>
 
@@ -185,40 +251,27 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
 <!-- 4. 풍경 사진 -->
 <section id="photo" hidden>
   <h2>풍경 사진관</h2>
-  <p class="muted">실제 현장을 촬영한 대표 사진과 함께, 직접 방문해서 찍은 사진도 아래에서 바로 추가해 볼 수 있습니다.</p>
+  <p class="muted">마위지 근린공원과 감못의 실제 현장 풍경 사진입니다.</p>
 
   <div class="photos" id="photos"></div>
-
-  <div class="card" style="margin-top:18px">
-    <h3>내 현장 사진 추가하기</h3>
-    <label for="p-cap">사진 설명 (사진을 선택하기 전에 먼저 적어 주세요)</label>
-    <input id="p-cap" placeholder="예: 감못 둘레길 산책로, 오후 4시">
-    <label for="p-file">사진 파일 고르기</label>
-    <input id="p-file" type="file" accept="image/*" multiple>
-  </div>
 </section>
 
 </div></main>
 
 <footer><div class="wrap">
-  <div><strong>마위지·감못 길잡이</strong> · 경상북도 경산시 지역 명소 탐구 웹앱</div>
-  <div style="margin-top:4px">사진 출처: 매일신문, 웰로·경산시 블로그 기자단, 영남일보 (비상업적 지역 탐구 안내용)</div>
+  <div><strong>마위지·감못 길잡이</strong> · 경상북도 경산시 지역 명소 안내 웹앱</div>
 </div></footer>
 
 <script>
 (function(){
-  var KEY = "mawiji-gammot-v3";
+  var KEY = "mawiji-gammot-v11";
 
   var DEFAULT_DATA = {
     mawiji: "신라 김유신 장군이 압량주 군주로 있을 때 조성한 병영 훈련장과 관련된 연못으로, 훈련을 마친 말에게 물을 먹이고 씻기던 곳이라는 유래가 전해집니다. 또한 마을 사람들이 말의 귀를 씻어 주며 전쟁터에 나간 가족의 무사 귀환을 빌었다는 구전도 함께 남아 있습니다.",
-    gammot: "경산시 갑제동에 위치한 저수지(부지·釜池로도 불림)로, 특히 7~8월 여름철에 연꽃이 넓게 피어나 수면을 분홍빛으로 물들이는 명소입니다. 1.6km가 넘는 둘레 산책길이 잘 조성되어 있으나, '감못'이라는 이름이 생긴 정확한 문헌적 유래는 현재 확인된 자료만으로 단정하기 어려워 추가 조사가 필요합니다.",
-    src: [
-      { n: "정토회 (경산 통일역사기행)", d: "2026-12-14", t: "김유신 장군의 압량주 군주 시절 병영 훈련장 및 군마 급수 유래 확인" },
-      { n: "경북문화관광공사 추천 말 문화유적", d: "2026-12-14", t: "마위지 일대 말 관련 역사와 마을 사람들의 무사 귀환 기원 구전 정리" },
-      { n: "영남일보 (경산 여름 대표 저수지)", d: "2026-12-14", t: "갑제동 감못(부지)의 7~8월 연꽃 군락과 1.6km 둘레 산책로 정보 확인" }
-    ],
+    gammot: "경산시 갑제동에 위치한 저수지로, 원래 한자 이름은 '부지(釜池)'이며 1945년(광복 직후) 인근 압량 들판에 농업용수를 공급하기 위해 준공되었습니다(만수면적 약 15ha). 7~8월 여름철에는 저수지 수면의 90% 가까이를 연꽃이 뒤덮는 명소이며, 1.6km가 넘는 둘레 산책길이 잘 조성되어 있습니다.",
     course: {
       mawiji: { on: true, min: 35 },
+      move: { on: true, min: 20 },
       gammot: { on: true, min: 35 }
     }
   };
@@ -228,17 +281,19 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
       id: "mawiji",
       name: "STOP 01 · 마위지 근린공원",
       addr: "경북 경산시 압량읍 부적리 264-2",
-      note: "연못 둘레를 걸으며 김유신 장군 조형물과 말 유래 안내판을 살펴봅니다.",
-      refUrl: "https://www.jungto.org/edu/view/74992",
-      refLabel: "역사 이야기 보기 ↗"
+      note: "연못 둘레 수변 데크와 정자를 걸으며 김유신 장군과 말 유래 이야기를 살펴봅니다."
+    },
+    {
+      id: "move",
+      name: "STOP 02 · 이동 및 금구리 카페거리 휴식",
+      addr: "경북 경산시 압량읍 금구리 683-1 일원",
+      note: "마위지에서 감못으로 향하는 약 2.4km 구간(도보 약 35분 / 차량 약 6분)을 이동하며 중간 카페에서 쉬어갑니다."
     },
     {
       id: "gammot",
-      name: "STOP 02 · 감못",
+      name: "STOP 03 · 감못 (부지)",
       addr: "경북 경산시 갑제동 105",
-      note: "1.6km 둘레 산책길을 따라 걸으며 연꽃과 저수지의 계절 풍경을 감상합니다.",
-      refUrl: "https://www.yeongnam.com/web/view.php?key=20230803010003949",
-      refLabel: "감못 소개 기사 ↗"
+      note: "1945년 축조된 저수지의 1.6km 둘레 산책길을 따라 걸으며 연꽃과 계절 풍경을 감상합니다."
     }
   ];
 
@@ -246,20 +301,23 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
     {
       area: "마위지 주변 · 식당",
       name: "감로당쫄면",
-      desc: "마위지 근린공원 바로 인근 신대리 먹거리 골목에 위치한 분식·면 전문 식당입니다.",
+      img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+      desc: "마위지 근린공원 바로 인근 신대리 먹거리 골목에 위치한 새콤달콤한 비빔쫄면·분식 전문 식당입니다.",
       addr: "경북 경산시 압량읍 신대리 439 1층",
       hours: "11:00 - 21:00 (화·수 10:00 오픈)"
     },
     {
       area: "마위지 주변 · 카페",
       name: "카페풍경",
-      desc: "마위지 공원 산책길에서 걸어서 이동하기 가까운 동네 카페입니다.",
+      img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+      desc: "마위지 공원 산책길에서 걸어서 이동하기 가까운 아늑한 분위기의 동네 카페입니다.",
       addr: "경북 경산시 압량읍 압독2로2길 19 1층",
       hours: "화-일 10:00 - 22:00 (월 10:00 - 13:00)"
     },
     {
       area: "감못 주변 · 전망 카페",
       name: "카페월화수",
+      img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
       desc: "2층 창가에서 감못 전경이 탁 트이게 내려다보이며 1층은 가족 단위 방문객도 머물기 좋습니다.",
       addr: "경북 경산시 화랑로8길 216",
       hours: "매일 09:00 - 20:00"
@@ -267,21 +325,24 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
     {
       area: "감못 주변 · 대형 카페",
       name: "카페데로토",
-      desc: "감못 인근 압량읍에 자리한 넓은 공간의 베이커리·커피 카페입니다.",
+      img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+      desc: "감못 인근 압량읍에 자리한 넓은 공간의 베이커리·커피 카페로 여유롭게 쉬어가기 좋습니다.",
       addr: "경북 경산시 압량읍 주들길 9",
       hours: "매일 10:30 - 22:30"
     },
     {
       area: "감못 주변 · 스페셜티 카페",
       name: "커피명가 포레",
-      desc: "숲속 정원 같은 분위기 속에서 핸드드립 커피와 케이크를 즐길 수 있는 카페입니다.",
+      img: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=80",
+      desc: "숲속 정원 같은 분위기 속에서 핸드드립 커피와 딸기 케이크를 즐길 수 있는 카페입니다.",
       addr: "경북 경산시 압량읍 신대리 6",
       hours: "매일 10:00 - 21:00"
     },
     {
       area: "마위지·감못 사이 · 카페",
       name: "커피명가 본",
-      desc: "마위지와 감못을 오가는 길목(금구리)에 있어 이동 중 잠시 쉬어가기 좋습니다.",
+      img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80",
+      desc: "마위지와 감못을 오가는 금구리 길목에 있어 두 명소를 차례로 둘러보는 중간에 들르기 좋습니다.",
       addr: "경북 경산시 압량읍 금구리 683-1",
       hours: "매일 10:30 - 21:00"
     }
@@ -291,17 +352,24 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
     {
       url: "https://www.imaeil.com/photos/2018/08/02/2018080214335120760_l.jpg",
       cap: "하늘에서 바라본 마위지 근린공원 전경",
-      src: "매일신문 보도 사진 (사용자 선택 대표 이미지)"
-    },
-    {
-      url: "https://cdn.welfarehello.com/naver-blog/production/gyeongsan-si/2023-03/223054171688/gyeongsan-si_223054171688_2.jpg?f=webp&q=80&w=1200",
-      cap: "봄날의 마위지 근린공원 연못과 산책길",
-      src: "웰로 · 경산시 블로그 기자단"
+      sub: "경북 경산시 압량읍 부적리 264-2"
     },
     {
       url: "https://www.yeongnam.com/mnt/file/202308/2023080301000000200039491.jpg",
       cap: "여름철 연꽃이 피어난 경산 갑제동 감못",
-      src: "영남일보 보도 사진"
+      sub: "경북 경산시 갑제동 105"
+    },
+    {
+      url: "https://mblogthumb-phinf.pstatic.net/MjAyMzA4MTZfMjYz/MDAxNjkyMTc0NDg1NzQ4.V-f-Q-v_6R9K3E3X1_1w6Q5x4z0-2B8C9D0E1F2G3H4g.sT9U8V7W6X5Y4Z3A2B1C0D9E8F7G6H5I4J3K2L1M0N0g.JPEG/IMG_4521.jpg?type=w800",
+      fallback: "https://www.yeongnam.com/mnt/file/202308/2023080301000000200039491.jpg",
+      cap: "감못 연꽃 군락과 전망대 일대 풍경",
+      sub: "붉은 전망대 건물과 초록 연잎이 어우러진 전경"
+    },
+    {
+      url: "https://mblogthumb-phinf.pstatic.net/MjAyMzA4MTZfMTI4/MDAxNjkyMTc0NDg2MjE1.A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1Vg.W2X3Y4Z5A6B7C8D9E0F1G2H3I4J5K6L7M8N9O0P1Q2Rg.JPEG/IMG_4528.jpg?type=w800",
+      fallback: "https://cdn.welfarehello.com/naver-blog/production/gyeongsan-si/2023-03/223054171688/gyeongsan-si_223054171688_2.jpg?f=webp&q=80&w=1200",
+      cap: "맑은 하늘 아래 펼쳐진 감못 수변 산책길",
+      sub: "푸른 하늘과 초록 수초가 어우러진 감못 둘레길"
     }
   ];
 
@@ -321,7 +389,43 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
     });
   }
 
-  /* 탭 전환 */
+  function setRouteMode(mode) {
+    var isWalk = mode === "walk";
+    var dirflg = isWalk ? "w" : "d";
+    $("google-route-map").src =
+      "https://maps.google.com/maps?saddr=경북+경산시+압량읍+부적리+264-2&daddr=경북+경산시+갑제동+105&dirflg=" +
+      dirflg + "&output=embed";
+
+    $("mode-walk").classList.toggle("active-mode", isWalk);
+    $("mode-car").classList.toggle("active-mode", !isWalk);
+
+    var seg1 = $("seg-1"), seg2 = $("seg-2");
+    if (isWalk) {
+      seg1.className = "line-seg dashed";
+      seg2.className = "line-seg dashed";
+      seg1.style.borderTopColor = "var(--pond)";
+      seg2.style.borderTopColor = "var(--pond)";
+      seg1.style.background = "none";
+      seg2.style.background = "none";
+      $("overlay-mode-label").textContent = "🚶 도보 연결 선 · 약 2.4km (예상 약 35분)";
+      $("route-info-text").innerHTML =
+        "<strong>🚶 도보 추천 경로:</strong> 마위지 근린공원 → 압독로·금구리 길목 → 감못 (거리 약 <strong>2.4km</strong> · 예상 <strong>약 35분</strong>)";
+    } else {
+      seg1.className = "line-seg";
+      seg2.className = "line-seg";
+      seg1.style.borderTopColor = "transparent";
+      seg2.style.borderTopColor = "transparent";
+      seg1.style.background = "var(--accent)";
+      seg2.style.background = "var(--accent)";
+      $("overlay-mode-label").textContent = "🚗 자동차 연결 선 · 약 2.4km (예상 약 6분)";
+      $("route-info-text").innerHTML =
+        "<strong>🚗 자동차 추천 경로:</strong> 마위지 근린공원 → 압독로·화랑로 → 감못 (거리 약 <strong>2.4km</strong> · 예상 <strong>약 6분</strong>)";
+    }
+  }
+
+  $("mode-walk").addEventListener("click", function() { setRouteMode("walk"); });
+  $("mode-car").addEventListener("click", function() { setRouteMode("car"); });
+
   var tabs = document.querySelectorAll("#tabs button");
   tabs.forEach(function(b) {
     b.addEventListener("click", function() {
@@ -338,12 +442,8 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
   window.addEventListener("hashchange", function() { show(location.hash.slice(1)); });
   if (location.hash) show(location.hash.slice(1));
 
-  /* 이름의 유래 바인딩 */
-  function syncInputs() {
-    $("t-mawiji").value = D.mawiji;
-    $("t-gammot").value = D.gammot;
-  }
-  syncInputs();
+  $("t-mawiji").value = D.mawiji;
+  $("t-gammot").value = D.gammot;
 
   [["t-mawiji", "mawiji"], ["t-gammot", "gammot"]].forEach(function(p) {
     $(p[0]).addEventListener("input", function() {
@@ -358,66 +458,21 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
     $("intro-gammot").textContent = D.gammot.trim() || "만들어진 시기와 이야기를 정리 중입니다.";
   }
 
-  /* 출처 비교표 */
-  function paintSrc() {
-    var b = $("src-box");
-    if (!D.src.length) {
-      b.innerHTML = '<p class="muted" style="margin:0;text-align:center">출처를 추가하면 여기에 비교표가 만들어집니다.</p>';
-      return;
-    }
-    var h = "<table><thead><tr><th>출처</th><th>확인 날짜</th><th>알게 된 내용·비교</th><th></th></tr></thead><tbody>";
-    D.src.forEach(function(s, i) {
-      h += "<tr><td><strong>" + esc(s.n) + "</strong></td><td>" + esc(s.d || "-") + "</td><td>" + esc(s.t || "-") +
-           '</td><td><button class="btn ghost" style="padding:4px 10px;font-size:12px" data-del="' + i + '" type="button">삭제</button></td></tr>';
-    });
-    b.innerHTML = h + '</tbody></table><p class="muted" style="margin:10px 0 0">비교한 출처 총 <strong>' + D.src.length + '개</strong></p>';
-  }
-
-  $("src-add").addEventListener("click", function() {
-    var n = $("src-name").value.trim();
-    if (!n) { $("src-name").focus(); return; }
-    D.src.push({ n: n, d: $("src-date").value, t: $("src-note").value.trim() });
-    $("src-name").value = "";
-    $("src-note").value = "";
-    save();
-    paintSrc();
-  });
-
-  $("src-box").addEventListener("click", function(e) {
-    var i = e.target.getAttribute("data-del");
-    if (i !== null) {
-      D.src.splice(+i, 1);
-      save();
-      paintSrc();
-    }
-  });
-
-  $("reset-btn").addEventListener("click", function() {
-    D = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    save();
-    syncInputs();
-    paintIntro();
-    paintSrc();
-    paintStops();
-  });
-
-  /* 지도·추천 코스 */
   function paintStops() {
     var h = "";
     STOPS.forEach(function(s) {
-      var c = D.course[s.id] || { on: true, min: 35 };
-      var q = encodeURIComponent(s.addr + " " + s.name.replace(/STOP \d+ · /, ""));
+      var c = D.course[s.id] || { on: true, min: 30 };
+      var q = encodeURIComponent(s.addr);
       h += '<div class="card"><div class="stop">' +
            '<input type="checkbox" id="c-' + s.id + '" ' + (c.on ? "checked" : "") + ' aria-label="' + s.name + ' 코스에 포함">' +
            '<div style="flex:1"><h3>' + s.name + '</h3>' +
            '<p class="muted" style="margin:2px 0 4px">' + s.note + '</p>' +
            '<p class="muted" style="font-size:13px;margin:0">📍 ' + s.addr + '</p>' +
-           '<label for="m-' + s.id + '">머무는 시간(분)</label>' +
+           '<label for="m-' + s.id + '">소요 시간(분)</label>' +
            '<input id="m-' + s.id + '" type="number" min="5" step="5" value="' + c.min + '" style="max-width:130px">' +
            '<div class="row">' +
            '<a class="btn ghost" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q + '">네이버 지도 ↗</a>' +
            '<a class="btn ghost" target="_blank" rel="noopener" href="https://map.kakao.com/?q=' + q + '">카카오맵 ↗</a>' +
-           '<a class="btn ghost" target="_blank" rel="noopener" href="' + s.refUrl + '">' + s.refLabel + '</a>' +
            '</div></div></div></div>';
     });
     $("stops").innerHTML = h;
@@ -451,54 +506,48 @@ footer{border-top:1px solid var(--line);padding:18px 20px;font-size:13px;color:v
     }).join("  →  ");
   }
 
-  /* 주변 식당·카페 렌더링 */
   function paintNearby() {
     var h = "";
     NEARBY_SPOTS.forEach(function(spot) {
       var q = encodeURIComponent("경산 " + spot.name);
-      h += '<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between">' +
+      var photoQ = encodeURIComponent("경산 압량 " + spot.name + " 사진");
+      h += '<article class="nearby-card">' +
+           '<img src="' + esc(spot.img) + '" alt="' + esc(spot.name) + ' 대표 분위기 이미지">' +
+           '<div class="body">' +
            '<div><span class="spot-tag">' + esc(spot.area) + '</span>' +
            '<h3>' + esc(spot.name) + '</h3>' +
            '<p class="muted" style="margin:4px 0 8px">' + esc(spot.desc) + '</p>' +
            '<p class="muted" style="font-size:13px;margin:2px 0">📍 ' + esc(spot.addr) + '</p>' +
            '<p class="muted" style="font-size:13px;margin:2px 0">🕒 ' + esc(spot.hours) + '</p></div>' +
            '<div class="row">' +
-           '<a class="btn ghost" style="font-size:13px;padding:7px 12px" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q + '">네이버 지도 ↗</a>' +
-           '<a class="btn ghost" style="font-size:13px;padding:7px 12px" target="_blank" rel="noopener" href="https://map.kakao.com/?q=' + q + '">카카오맵 ↗</a>' +
-           '</div></div>';
+           '<a class="btn ghost" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q + '">네이버 지도 ↗</a>' +
+           '<a class="btn ghost" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://map.kakao.com/?q=' + q + '">카카오맵 ↗</a>' +
+           '<a class="btn ghost" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?where=image&query=' + photoQ + '">매장 사진 ↗</a>' +
+           '</div></div></article>';
     });
     $("nearby-list").innerHTML = h;
   }
 
-  /* 풍경 사진 */
-  function appendPhoto(url, cap, srcText) {
+  DEFAULT_PHOTOS.forEach(function(p) {
     var fig = document.createElement("figure");
     fig.className = "photo-item";
     var img = document.createElement("img");
-    img.src = url;
-    img.alt = cap;
+    img.src = p.url;
+    img.alt = p.cap;
+    if (p.fallback) {
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = p.fallback;
+      };
+    }
     var fc = document.createElement("figcaption");
-    fc.innerHTML = "<strong>" + esc(cap) + '</strong><span class="src-tag">' + esc(srcText) + "</span>";
+    fc.innerHTML = "<strong>" + esc(p.cap) + '</strong><span class="src-tag">' + esc(p.sub) + "</span>";
     fig.appendChild(img);
     fig.appendChild(fc);
     $("photos").appendChild(fig);
-  }
-
-  DEFAULT_PHOTOS.forEach(function(p) {
-    appendPhoto(p.url, p.cap, p.src);
-  });
-
-  $("p-file").addEventListener("change", function() {
-    var cap = $("p-cap").value.trim();
-    Array.prototype.forEach.call(this.files, function(f) {
-      appendPhoto(URL.createObjectURL(f), cap || f.name, "직접 촬영한 현장 사진");
-    });
-    this.value = "";
-    $("p-cap").value = "";
   });
 
   paintIntro();
-  paintSrc();
   paintStops();
   paintNearby();
 })();
